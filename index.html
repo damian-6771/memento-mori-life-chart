@@ -248,8 +248,8 @@
     const WEEKS_PER_YEAR = 52;
     const TOTAL_WEEKS = YEARS * WEEKS_PER_YEAR;
     const BIRTH_DATE = Date.UTC(2005, 10, 21);
-    const THROUGH_DATE = Date.UTC(2026, 11, 11);
-    const STORAGE_KEY = "memento-mori-31-v2";
+    const THROUGH_DATE = Date.UTC(2026, 10, 21);
+    const STORAGE_KEY = "memento-mori-31-v3";
 
     const weekGrid = document.querySelector("#weeks");
     const yearLabels = document.querySelector("#year-labels");
@@ -258,7 +258,7 @@
     const totalElement = document.querySelector("#total");
     const throughDateElement = document.querySelector("#through-date");
 
-    const livedWeeks = Math.floor((THROUGH_DATE - BIRTH_DATE) / (7 * 86400000)) + 1;
+    const livedWeeks = 21 * WEEKS_PER_YEAR;
     let savedState = null;
 
     try {
