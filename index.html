@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="de">
+<html lang="uk">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17131B">
-  <title>Mischa / Damian — 31 Jahre</title>
+  <title>Міша / Демʼян — 31 рік</title>
   <style>
     :root {
       color-scheme: dark;
@@ -216,19 +216,19 @@
   <main class="card">
     <header class="heading">
       <div>
-        <h1><span id="total">0</span> / 1612 Wochen markiert</h1>
-        <p class="subtitle">Eine Erinnerung an das Leben von Mischa, der sich Damian nennt</p>
+        <h1><span id="total">0</span> / 1 612 тижнів позначено</h1>
+        <p class="subtitle">Нагадування про життя Міші, який називає себе Демʼяном</p>
       </div>
-      <span class="lifespan">31 Jahre</span>
+      <span class="lifespan">31 рік</span>
     </header>
 
     <div class="actions">
-      <p class="instructions">Jedes Kästchen ist eine Woche. Klicken zum Markieren oder Entfernen.</p>
+      <p class="instructions">Одна клітинка — один тиждень. Натисніть, щоб позначити або зняти позначку.</p>
     </div>
     <p class="save-status" id="save-status" aria-live="polite"></p>
 
     <div class="graph-scroll">
-      <div class="graph" role="group" aria-label="31 Jahre Leben in Reihen von je 52 Wochen">
+      <div class="graph" role="group" aria-label="31 рік життя, по 52 тижні в кожному рядку">
         <div aria-hidden="true"></div>
         <div class="week-numbers" id="week-numbers" aria-hidden="true"></div>
         <div class="year-labels" id="year-labels" aria-hidden="true"></div>
@@ -236,7 +236,7 @@
       </div>
     </div>
 
-    <p class="sample-note">Deine Markierungen reichen bis <time id="through-date"></time>. Eine Reihe entspricht 52 Wochen.</p>
+    <p class="sample-note">Позначки тривають до <time id="through-date"></time>. Один рядок — це 52 тижні.</p>
 
     <section class="reflection" aria-label="Gedanken">
       <p lang="uk">ненависть та дутись це дарма</p>
@@ -275,7 +275,7 @@
         savedState = parsed;
       }
     } catch (error) {
-      saveStatus.textContent = "Gespeicherte Markierungen konnten nicht geladen werden.";
+      saveStatus.textContent = "Не вдалося завантажити збережені позначки.";
       saveStatus.dataset.error = "true";
     }
 
@@ -312,8 +312,8 @@
         }
 
         function updateAccessibility() {
-          const state = button.dataset.lived === "true" ? "markiert" : "nicht markiert";
-          const label = `Jahr ${year}, Woche ${week}, ${state}`;
+          const state = button.dataset.lived === "true" ? "позначено" : "не позначено";
+          const label = `Рік ${year}, тиждень ${week}, ${state}`;
           button.setAttribute("aria-label", label);
           button.title = label;
         }
@@ -323,7 +323,7 @@
           const mark = button.dataset.lived !== "true";
           button.dataset.lived = String(mark);
           total += mark ? 1 : -1;
-          totalElement.textContent = total.toLocaleString("en-US");
+          totalElement.textContent = total.toLocaleString("uk-UA");
           updateAccessibility();
           updateThroughDate();
           save();
@@ -352,7 +352,7 @@
       const weekOffset = latestMarkedIndex + 1 - livedWeeks;
       const date = new Date(THROUGH_DATE + weekOffset * 7 * 86400000);
       throughDateElement.dateTime = date.toISOString().slice(0, 10);
-      throughDateElement.textContent = new Intl.DateTimeFormat("de-DE", {
+      throughDateElement.textContent = new Intl.DateTimeFormat("uk-UA", {
         day: "numeric",
         month: "long",
         year: "numeric",
@@ -365,24 +365,24 @@
         const state = [...weekGrid.querySelectorAll(".week")]
           .map(button => button.dataset.lived === "true");
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        saveStatus.textContent = "Änderungen werden in diesem Browser automatisch gespeichert.";
+        saveStatus.textContent = "Зміни автоматично зберігаються в цьому браузері.";
         saveStatus.dataset.error = "false";
       } catch (error) {
-        saveStatus.textContent = "Markierungen konnten nicht gespeichert werden.";
+        saveStatus.textContent = "Не вдалося зберегти позначки.";
         saveStatus.dataset.error = "true";
       }
     }
 
     if (!saveStatus.textContent) {
-      saveStatus.textContent = "Änderungen werden in diesem Browser automatisch gespeichert.";
+      saveStatus.textContent = "Зміни автоматично зберігаються в цьому браузері.";
       saveStatus.dataset.error = "false";
     }
 
-    totalElement.textContent = total.toLocaleString("en-US");
+    totalElement.textContent = total.toLocaleString("uk-UA");
     updateThroughDate();
 
     if (weekGrid.childElementCount !== TOTAL_WEEKS) {
-      throw new Error(`Es werden ${TOTAL_WEEKS} Wochen erwartet.`);
+      throw new Error(`Очікується ${TOTAL_WEEKS} тижнів.`);
     }
   </script>
 </body>
