@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17131B">
+  <title>Mischa / Damian — 31 Jahre</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #17131B;
+      --panel: #1D1822;
+      --line: #403443;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --empty: #29232E;
+      --lived: #D98B5F;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: start center;
+      padding: 32px 18px 56px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% -10%, rgb(128 75 82 / 18%), transparent 42rem),
+        var(--bg);
+    }
+
+    .card {
+      width: min(960px, 100%);
+      padding: clamp(18px, 4vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgb(13 17 23 / 96%);
+      box-shadow: 0 24px 70px rgb(0 0 0 / 28%);
+    }
+
+    .heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      margin: 0 0 7px;
+      font-size: clamp(20px, 3.5vw, 28px);
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle,
+    .save-status,
+    .sample-note {
+      color: var(--muted);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .lifespan {
+      flex: none;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: #c9d1d9;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 5px;
+    }
+
+    .instructions {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .clear-button {
+      flex: none;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--text);
+      background: #2C2531;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .clear-button:hover { background: #3A3040; }
+    .clear-button:focus-visible,
+    .week:focus-visible {
+      outline: 2px solid #E5A37C;
+      outline-offset: 2px;
+    }
+
+    .save-status {
+      min-height: 18px;
+      margin: 0 0 12px;
+      font-size: 12px;
+    }
+
+    .save-status[data-error="true"] { color: #FF938A; }
+
+    .graph-scroll {
+      overflow-x: auto;
+      padding: 8px 2px 10px;
+    }
+
+    .graph {
+      width: max-content;
+      display: grid;
+      grid-template-columns: 38px max-content;
+      grid-template-rows: 20px max-content;
+      column-gap: 8px;
+      row-gap: 5px;
+      margin: 0 auto;
+    }
+
+    .week-numbers {
+      height: 20px;
+      display: grid;
+      grid-template-columns: repeat(52, 12px);
+      gap: 3px;
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .week-number { white-space: nowrap; }
+
+    .year-labels {
+      display: grid;
+      grid-template-rows: repeat(31, 12px);
+      gap: 3px;
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .year-label {
+      display: flex;
+      align-items: center;
+    }
+
+    .weeks {
+      display: grid;
+      grid-template-columns: repeat(52, 12px);
+      grid-auto-rows: 12px;
+      gap: 3px;
+    }
+
+    .week {
+      width: 12px;
+      height: 12px;
+      margin: 0;
+      padding: 0;
+      border: 1px solid rgb(255 255 255 / 4%);
+      border-radius: 3px;
+      background: var(--empty);
+      cursor: pointer;
+    }
+
+    .week[data-lived="true"] {
+      border-color: rgb(57 211 83 / 18%);
+      background: var(--lived);
+    }
+
+    .sample-note {
+      margin: 14px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid #342A38;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .reflection {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid #342A38;
+    }
+
+    .reflection h2 {
+      margin: 0 0 14px;
+      font-size: 16px;
+      letter-spacing: 0.01em;
+    }
+
+    .reflection p {
+      max-width: 700px;
+      margin: 0 0 13px;
+      color: #b1bac4;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .reflection p:last-child { margin-bottom: 0; }
+
+    .signature {
+      margin-top: 18px !important;
+      color: var(--muted) !important;
+      font-size: 12px !important;
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 16px 10px 38px; }
+      .card { padding: 18px 14px; }
+      .heading { margin-bottom: 18px; }
+      .actions { align-items: flex-start; }
+      .graph { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="heading">
+      <div>
+        <h1><span id="total">0</span> / 1612 Wochen markiert</h1>
+        <p class="subtitle">Eine Erinnerung an das Leben von Mischa, der sich Damian nennt</p>
+      </div>
+      <span class="lifespan">31 Jahre</span>
+    </header>
+
+    <div class="actions">
+      <p class="instructions">Jedes Kästchen ist eine Woche. Klicken zum Markieren oder Entfernen.</p>
+      <button class="clear-button" id="clear" type="button">Alles löschen</button>
+    </div>
+    <p class="save-status" id="save-status" aria-live="polite"></p>
+
+    <div class="graph-scroll">
+      <div class="graph" role="group" aria-label="31 Jahre Leben in Reihen von je 52 Wochen">
+        <div aria-hidden="true"></div>
+        <div class="week-numbers" id="week-numbers" aria-hidden="true"></div>
+        <div class="year-labels" id="year-labels" aria-hidden="true"></div>
+        <div class="weeks" id="weeks"></div>
+      </div>
+    </div>
+
+    <p class="sample-note">Deine Markierungen reichen bis <time id="through-date"></time>. Eine Reihe entspricht 52 Wochen.</p>
+
+    <section class="reflection" aria-labelledby="reflection-title">
+      <h2 id="reflection-title">Solange Licht da ist</h2>
+      <p>Ich heiße Mischa. Damian ist, wie ich mich selbst nennen möchte.</p>
+      <p>Ich weiß nicht, was Zeit ist. Ich weiß nur, was sie hinterlässt: Staub. Risse. Narben. Jede neue Sache wird älter. Jedes Gesicht verliert seine Glätte. Wir steigen, erreichen einen kurzen Gipfel und gehen trotzdem weiter — hinab.</p>
+      <p>Pflege hält nichts für immer. Aber sie hält eine Hand. Sie hält eine Tür offen. Sie kann eine gebrochene Sache zusammenfügen, auch wenn die Naht sichtbar bleibt. Vielleicht ist das genug.</p>
+      <p>Ich habe dieses Bild gemacht, weil ein Leben klein aussieht, wenn man es zählen kann. 31 Jahre. Reihe für Reihe. Wie viele davon habe ich mit Zweifeln verbracht, mit Wut, mit Tränen, die niemand gesehen hat?</p>
+      <p>Wovor fürchte ich mich? Wen habe ich zu lange warten lassen? Was kann ich heute loslassen, bevor es noch mehr Zeit nimmt?</p>
+      <p>Das hier ist kein Countdown. Es ist eine Bitte: bleib wach. Liebe, solange du kannst. Sei nah. Das Leben wartet nicht.</p>
+      <p class="signature">— Damian</p>
+    </section>
+  </main>
+
+  <script>
+    const YEARS = 31;
+    const WEEKS_PER_YEAR = 52;
+    const TOTAL_WEEKS = YEARS * WEEKS_PER_YEAR;
+    const BIRTH_DATE = Date.UTC(2005, 10, 21);
+    const THROUGH_DATE = Date.UTC(2026, 11, 11);
+    const STORAGE_KEY = "memento-mori-31-v2";
+
+    const weekGrid = document.querySelector("#weeks");
+    const yearLabels = document.querySelector("#year-labels");
+    const weekNumbers = document.querySelector("#week-numbers");
+    const saveStatus = document.querySelector("#save-status");
+    const totalElement = document.querySelector("#total");
+    const throughDateElement = document.querySelector("#through-date");
+
+    const livedWeeks = Math.floor((THROUGH_DATE - BIRTH_DATE) / (7 * 86400000)) + 1;
+    let savedState = null;
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw !== null) {
+        const parsed = JSON.parse(raw);
+        if (
+          !Array.isArray(parsed) ||
+          parsed.length !== TOTAL_WEEKS ||
+          parsed.some(value => typeof value !== "boolean")
+        ) {
+          throw new Error("Saved chart data is invalid.");
+        }
+        savedState = parsed;
+      }
+    } catch (error) {
+      saveStatus.textContent = "Gespeicherte Markierungen konnten nicht geladen werden.";
+      saveStatus.dataset.error = "true";
+    }
+
+    for (let week = 1; week <= WEEKS_PER_YEAR; week++) {
+      const label = document.createElement("span");
+      label.className = "week-number";
+      label.textContent = [1, 13, 26, 39, 52].includes(week) ? week : "";
+      weekNumbers.append(label);
+    }
+
+    let total = 0;
+    let latestMarkedIndex = -1;
+
+    for (let year = 1; year <= YEARS; year++) {
+      const yearLabel = document.createElement("span");
+      yearLabel.className = "year-label";
+      yearLabel.textContent = year;
+      yearLabels.append(yearLabel);
+
+      for (let week = 1; week <= WEEKS_PER_YEAR; week++) {
+        const index = (year - 1) * WEEKS_PER_YEAR + (week - 1);
+        const lived = savedState ? savedState[index] : index < livedWeeks;
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "week";
+        button.dataset.lived = String(lived);
+        button.dataset.year = year;
+        button.dataset.week = week;
+
+        if (lived) {
+          total++;
+          latestMarkedIndex = index;
+        }
+
+        function updateAccessibility() {
+          const state = button.dataset.lived === "true" ? "markiert" : "nicht markiert";
+          const label = `Jahr ${year}, Woche ${week}, ${state}`;
+          button.setAttribute("aria-label", label);
+          button.title = label;
+        }
+
+        updateAccessibility();
+        button.addEventListener("click", () => {
+          const mark = button.dataset.lived !== "true";
+          button.dataset.lived = String(mark);
+          total += mark ? 1 : -1;
+          totalElement.textContent = total.toLocaleString("en-US");
+          updateAccessibility();
+          updateThroughDate();
+          save();
+        });
+
+        weekGrid.append(button);
+      }
+    }
+
+    function updateThroughDate() {
+      latestMarkedIndex = -1;
+      const buttons = weekGrid.querySelectorAll(".week");
+      for (let index = buttons.length - 1; index >= 0; index--) {
+        if (buttons[index].dataset.lived === "true") {
+          latestMarkedIndex = index;
+          break;
+        }
+      }
+
+      if (latestMarkedIndex === -1) {
+        throughDateElement.textContent = "noch keine Woche";
+        throughDateElement.removeAttribute("datetime");
+        return;
+      }
+
+      const weekOffset = latestMarkedIndex + 1 - livedWeeks;
+      const date = new Date(THROUGH_DATE + weekOffset * 7 * 86400000);
+      throughDateElement.dateTime = date.toISOString().slice(0, 10);
+      throughDateElement.textContent = new Intl.DateTimeFormat("de-DE", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC"
+      }).format(date);
+    }
+
+    function save() {
+      try {
+        const state = [...weekGrid.querySelectorAll(".week")]
+          .map(button => button.dataset.lived === "true");
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        saveStatus.textContent = "Änderungen werden in diesem Browser automatisch gespeichert.";
+        saveStatus.dataset.error = "false";
+      } catch (error) {
+        saveStatus.textContent = "Markierungen konnten nicht gespeichert werden.";
+        saveStatus.dataset.error = "true";
+      }
+    }
+
+    document.querySelector("#clear").addEventListener("click", () => {
+      for (const button of weekGrid.querySelectorAll(".week")) {
+        button.dataset.lived = "false";
+        const year = button.dataset.year;
+        const week = button.dataset.week;
+        const label = `Jahr ${year}, Woche ${week}, nicht markiert`;
+        button.setAttribute("aria-label", label);
+        button.title = label;
+      }
+      total = 0;
+      totalElement.textContent = "0";
+      updateThroughDate();
+      save();
+    });
+
+    if (!saveStatus.textContent) {
+      saveStatus.textContent = "Änderungen werden in diesem Browser automatisch gespeichert.";
+      saveStatus.dataset.error = "false";
+    }
+
+    totalElement.textContent = total.toLocaleString("en-US");
+    updateThroughDate();
+
+    if (weekGrid.childElementCount !== TOTAL_WEEKS) {
+      throw new Error(`Es werden ${TOTAL_WEEKS} Wochen erwartet.`);
+    }
+  </script>
+</body>
+</html>
