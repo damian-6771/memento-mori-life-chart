@@ -91,20 +91,6 @@
       font-size: 12px;
     }
 
-    .clear-button {
-      flex: none;
-      padding: 7px 11px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      color: var(--text);
-      background: #2C2531;
-      font: inherit;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .clear-button:hover { background: #3A3040; }
-    .clear-button:focus-visible,
     .week:focus-visible {
       outline: 2px solid #E5A37C;
       outline-offset: 2px;
@@ -238,7 +224,6 @@
 
     <div class="actions">
       <p class="instructions">Jedes Kästchen ist eine Woche. Klicken zum Markieren oder Entfernen.</p>
-      <button class="clear-button" id="clear" type="button">Alles löschen</button>
     </div>
     <p class="save-status" id="save-status" aria-live="polite"></p>
 
@@ -388,21 +373,6 @@
         saveStatus.dataset.error = "true";
       }
     }
-
-    document.querySelector("#clear").addEventListener("click", () => {
-      for (const button of weekGrid.querySelectorAll(".week")) {
-        button.dataset.lived = "false";
-        const year = button.dataset.year;
-        const week = button.dataset.week;
-        const label = `Jahr ${year}, Woche ${week}, nicht markiert`;
-        button.setAttribute("aria-label", label);
-        button.title = label;
-      }
-      total = 0;
-      totalElement.textContent = "0";
-      updateThroughDate();
-      save();
-    });
 
     if (!saveStatus.textContent) {
       saveStatus.textContent = "Änderungen werden in diesem Browser automatisch gespeichert.";
